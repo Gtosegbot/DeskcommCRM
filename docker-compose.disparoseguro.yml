@@ -1,0 +1,35 @@
+# Override Disparo Seguro para DeskcommCRM (https://deskcrm.disparoseguro.com)
+# Uso: docker compose -f docker-compose.yml -f docker-compose.disparoseguro.yml up -d
+
+services:
+  deskcrm:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: disparo_seguro_deskcrm
+    restart: unless-stopped
+    ports:
+      - "3010:3000"
+    environment:
+      - APP_NAME=Disparo Seguro CRM
+      - APP_LOGO_URL=/logo-disparo-seguro.png
+      - NEXT_PUBLIC_APP_URL=https://deskcrm.disparoseguro.com
+      - NEXT_PUBLIC_SUPABASE_URL=${NEXT_PUBLIC_SUPABASE_URL}
+      - NEXT_PUBLIC_SUPABASE_ANON_KEY=${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+      - SUPABASE_SERVICE_ROLE_KEY=${SUPABASE_SERVICE_ROLE_KEY}
+      - DESKVOICE_API_URL=${DESKVOICE_API_URL:-http://panel:3000}
+      - SOCIALHUB_API_URL=${SOCIALHUB_API_URL:-https://socialhub.disparoseguro.com}
+      - WACALLS_API_URL=${WACALLS_API_URL:-https://calls.disparoseguro.com}
+      - WACALLS_API_KEY=${WACALLS_API_KEY:-AstraCallsDisparo2026}
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.deskcrm.rule=Host(`deskcrm.disparoseguro.com`)"
+      - "traefik.http.routers.deskcrm.entrypoints=web"
+      - "traefik.http.services.deskcrm.loadbalancer.server.port=3000"
+    networks:
+      - default
+      - disparo_seguro_network
+
+networks:
+  disparo_seguro_network:
+    external: true
