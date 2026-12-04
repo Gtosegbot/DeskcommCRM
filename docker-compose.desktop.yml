@@ -1,0 +1,23 @@
+# Override local — Docker Desktop + Cloudflare Tunnel (deskcrm.disparoseguro.com)
+# Uso:
+#   docker compose -f docker-compose.prod.yml -f docker-compose.local.yml up -d app
+#
+# - Publica o app em 3010 (o túnel usa host.docker.internal:3010).
+# - Conecta app e waha à rede compartilhada do ecossistema (disparo_seguro_network),
+#   mantendo a rede interna do stack para redis/srh.
+services:
+  app:
+    ports:
+      - "3010:3000"
+    networks:
+      - internal
+      - disparo_seguro_network
+
+  waha:
+    networks:
+      - internal
+      - disparo_seguro_network
+
+networks:
+  disparo_seguro_network:
+    external: true
