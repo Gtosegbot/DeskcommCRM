@@ -9,6 +9,11 @@ services:
   app:
     ports:
       - "3010:3000"
+    volumes:
+      # A imagem publicada no GHCR nao traz os assets de marca (commit dcf839460).
+      # Montar os dois arquivos evita rebuild so para servir a logo e o favicon.
+      - ./public/logo-disparo-seguro.png:/app/public/logo-disparo-seguro.png:ro
+      - ./public/favicon.png:/app/public/favicon.png:ro
     networks:
       - internal
       - disparo_seguro_network
